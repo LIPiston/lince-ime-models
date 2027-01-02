@@ -4,7 +4,7 @@
 
 - 精简 `README.md` 与 `README_en.md` 为清晰入口，只保留定位、当前推荐版本 `v2.2.0` 下载/校验摘要、与 `rime-lince-android` 0.3.4/0.3.5 的对应关系、`docs/` 导航与许可摘要。
 - 新建 `docs/` 目录并迁入长篇与历史内容：`benchmarks{,_en}.md`、`history{,_en}.md`、`onnx-integration{,_en}.md`、`training{,_en}.md`。
-- 同步对齐 `MODEL_CARD{,_en}.md`、`lm/README.md` 与 `lm/*_GUIDE*.md`：明确纯 C++ `RLU1` 运行时已随 `rime-lince-android` 0.3.4/0.3.5 内置（0.3.5 起 `scored_lattice_enabled` 合入 `auto_correction` 开关），而 `u1-lm.bin` 权重文件本身（无 `u3-lm`）仍为可选侧载文件、不随 APK 打包。
+- 同步对齐 `MODEL_CARD{,_en}.md`、`lm/README.md` 与 `lm/*_GUIDE*.md`：自 `rime-lince-android` 0.3.5（提交 `d14224079`）起，纯 C++ `RLU1` 运行时与 `u1-lm.bin` 权重（位于 `assets/bundled/scored-lm/u1-lm.bin`，无 `u3-lm`）均已内置于 APK，随 `auto_correction` 开关按需解压至 `files/scored-lm/u1-lm.bin`；`0.3.4` 及更早版本未内置权重。
 
 ## v2.2.0 — 2027-01-02
 

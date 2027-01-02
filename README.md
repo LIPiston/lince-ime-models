@@ -10,7 +10,7 @@
 
 | 附件 | 说明 | 体积 | SHA-256 |
 | --- | --- | ---: | --- |
-| `u1-lm.bin` | `RLU1` 格式，纯 C++ 推理（**零 ONNX Runtime**）；可选侧载至应用私有 `files/scored-lm/u1-lm.bin` | `4,151,924` B | `4ca5ee2d8e2b9c6e5f09e3dce394b7dc05561edfa588a515795c557df6c71b9d` |
+| `u1-lm.bin` | `RLU1` 格式，纯 C++ 推理（**零 ONNX Runtime**）；自 `rime-lince-android` 0.3.5 起已内置于 APK | `4,151,924` B | `4ca5ee2d8e2b9c6e5f09e3dce394b7dc05561edfa588a515795c557df6c71b9d` |
 | `u1-lm.bin.manifest.json` | `RLU1` 头与四图来源哈希 | `1,446` B | `82a4229c427d9c242cbaa88f514c0ab23b658951388cced878be0be9ba173b10` |
 | `arm_general_u1_kl-gru256-int8-onnx-v2.2.0.zip` | `step-int8.onnx`、四图 `graphs/`、`vocab-pruned.txt`、`export.json`、`LICENSE`、`NOTICE.md` | `7,242,461` B | `e22dde015ab912aec8dea0cfd2bfc4184ffb31b8bc977f39354895d98834265f` |
 | `SHA256SUMS` | 以上 3 个附件的校验和 | `278` B | — |
@@ -29,8 +29,8 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 ## 与 `rime-lince-android` 的对应关系
 
-- `rime-lince-android` **0.3.4 / 0.3.5** 已内置纯 C++ `RLU1` 推理运行时（`direct-rime/src/main/cpp/scored-lm.{h,cpp}`），并在 **0.3.5** 中将智能纠错与 `scored_lattice_enabled` 合入 `auto_correction`（自动纠错）开关。
-- **`u1-lm.bin` 权重文件本身不随 APK 打包**（仓库中也不存在 `u3-lm`），需按需侧载至应用私有路径 `files/scored-lm/u1-lm.bin`；模型缺失或单次查询超过 `20 ms` 预算时整批原子回退 `.gram`。
+- `rime-lince-android` **0.3.5**（提交 `d14224079`）起已同时内置纯 C++ `RLU1` 推理运行时（`direct-rime/src/main/cpp/scored-lm.{h,cpp}`）与 **`u1-lm.bin` 权重文件**（位于 `assets/bundled/scored-lm/u1-lm.bin`，随 `auto_correction` 自动纠错开关按需解压至应用私有路径 `files/scored-lm/u1-lm.bin`，零 ONNX Runtime；仓库中不存在 `u3-lm`）。
+- 模型缺失或单次查询超过 `20 ms` 预算时整批原子回退 `.gram`。`0.3.4` 及更早版本未内置 `u1-lm.bin` 权重，仅可通过应用私有路径侧载。
 
 ## 文档导航
 

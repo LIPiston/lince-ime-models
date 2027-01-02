@@ -90,7 +90,7 @@ report: [`lm/reports/U1_V4_REPORT_2027-01-02.md`](lm/reports/U1_V4_REPORT_2027-0
 ### Intended use and integration
 
 - Scores character sequences (`log P(candidate | context)`) over the candidate set the IME **already produced**, for contextual disambiguation and low-confidence reinforcement; it is not a chat model, candidate generator, Rime `.gram` or APK; keep `qwen-zh-hans.gram`.
-- Place `u1-lm.bin` at the app-private path `files/scored-lm/u1-lm.bin` in `rime-lince-android`; it is **not bundled in the APK** (and there is no `u3-lm`). When the model is missing, a query exceeds the 20 ms budget, or UTF-8 is invalid, the whole batch atomically falls back to the legacy `.gram` totals.
+- Starting with `rime-lince-android` **0.3.5** (commit `d14224079`), `u1-lm.bin` is bundled in the APK at `assets/bundled/scored-lm/u1-lm.bin` and extracted on demand to app-private `files/scored-lm/u1-lm.bin` with the `auto_correction` toggle (there is no `u3-lm`; `0.3.4` and earlier did not bundle it). When the model is missing, a query exceeds the 20 ms budget, or UTF-8 is invalid, the whole batch atomically falls back to the legacy `.gram` totals.
 - The pure-C++ runtime `scored-lm.cpp` (`-O3 -ffp-contract=off`, ARM64 `asimddp` dotprod path with NEON/scalar fallback) needs **no ONNX Runtime**; it is built into `rime-lince-android` **0.3.4 / 0.3.5** (**0.3.5** merges `scored_lattice_enabled` into the `auto_correction` toggle; initial Debug integration commit was `a5154ef13`).
 
 ### Training data and provenance
@@ -136,7 +136,7 @@ New untouched blind set `v4_blind_eval` (1,000 sentences x 3 = 3,000 rows, singl
 - `v4_blind_eval` is the only clean generalization measurement in this round; heldout-v7 / short / multi / extras are old out-of-domain diagnostics and lattice is a post-unblinded control.
 - C++ and ORT cannot match bit-exactly at `DynamicQuantizeLinear` boundaries (0.01–0.035 nat); the 3,000-row blind menus agree, but raw ranking still differs on 11 rank rows and 3 top-1 rows.
 - Phone latency is a single-device Debug sample including one 20 ms budget fallback; no Release build, clean-install default, Direct Boot, four-ABI, external engine-slot or long-run stability verification. The `p2g_lm` session-option difference predates U1 and is not a U1 algorithm difference.
-- `u1-lm.bin` is an optional side-loaded experimental model (`files/scored-lm/u1-lm.bin`), not bundled in the `rime-lince-android` APK. Experimental release, without warranty. Full details: [`lm/reports/U1_V4_REPORT_2027-01-02.md`](lm/reports/U1_V4_REPORT_2027-01-02.md).
+- Starting with `rime-lince-android` **0.3.5**, `u1-lm.bin` is bundled in the APK (`assets/bundled/scored-lm/u1-lm.bin`, extracted on demand to `files/scored-lm/u1-lm.bin`); `0.3.4` and earlier did not bundle it. Experimental release, without warranty. Full details: [`lm/reports/U1_V4_REPORT_2027-01-02.md`](lm/reports/U1_V4_REPORT_2027-01-02.md).
 
 ## v2 character-GRU boundary
 

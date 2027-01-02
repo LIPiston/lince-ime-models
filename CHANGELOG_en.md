@@ -4,7 +4,7 @@
 
 - Slimmed down `README.md` and `README_en.md` into concise entry points covering positioning, `v2.2.0` download/checksum summary, compatibility with `rime-lince-android` 0.3.4/0.3.5, `docs/` navigation, and license summary.
 - Created `docs/` and moved long-form/historical content into `benchmarks{,_en}.md`, `history{,_en}.md`, `onnx-integration{,_en}.md`, and `training{,_en}.md`.
-- Aligned `MODEL_CARD{,_en}.md`, `lm/README.md`, and `lm/*_GUIDE*.md` to clarify that the pure-C++ `RLU1` runtime is built into `rime-lince-android` 0.3.4/0.3.5 (`0.3.5` merges `scored_lattice_enabled` into `auto_correction`), while `u1-lm.bin` weights (no `u3-lm`) remain optional side-loaded files not bundled in the APK.
+- Aligned `MODEL_CARD{,_en}.md`, `lm/README.md`, and `lm/*_GUIDE*.md` to note that starting with `rime-lince-android` 0.3.5 (commit `d14224079`), both the pure-C++ `RLU1` runtime and `u1-lm.bin` weights (`assets/bundled/scored-lm/u1-lm.bin`, no `u3-lm`) are bundled in the APK and extracted on demand to `files/scored-lm/u1-lm.bin` with the `auto_correction` toggle (`0.3.4` and earlier did not bundle the weights).
 
 ## v2.2.0 — 2027-01-02
 

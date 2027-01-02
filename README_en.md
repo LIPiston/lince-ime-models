@@ -10,7 +10,7 @@
 
 | Asset | Content | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| `u1-lm.bin` | `RLU1` format, pure C++ inference (**zero ONNX Runtime**); optional side-load at `files/scored-lm/u1-lm.bin` | `4,151,924` B | `4ca5ee2d8e2b9c6e5f09e3dce394b7dc05561edfa588a515795c557df6c71b9d` |
+| `u1-lm.bin` | `RLU1` format, pure C++ inference (**zero ONNX Runtime**); bundled in `rime-lince-android` 0.3.5+ APK | `4,151,924` B | `4ca5ee2d8e2b9c6e5f09e3dce394b7dc05561edfa588a515795c557df6c71b9d` |
 | `u1-lm.bin.manifest.json` | `RLU1` header and four-graph source hashes | `1,446` B | `82a4229c427d9c242cbaa88f514c0ab23b658951388cced878be0be9ba173b10` |
 | `arm_general_u1_kl-gru256-int8-onnx-v2.2.0.zip` | `step-int8.onnx`, four `graphs/`, `vocab-pruned.txt`, `export.json`, `LICENSE`, `NOTICE.md` | `7,242,461` B | `e22dde015ab912aec8dea0cfd2bfc4184ffb31b8bc977f39354895d98834265f` |
 | `SHA256SUMS` | Checksums for the three assets above | `278` B | — |
@@ -29,8 +29,8 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 ## Compatibility with `rime-lince-android`
 
-- `rime-lince-android` **0.3.4 / 0.3.5** bundles the pure-C++ `RLU1` inference runtime (`direct-rime/src/main/cpp/scored-lm.{h,cpp}`); **0.3.5** merges `scored_lattice_enabled` into the `auto_correction` toggle.
-- The **`u1-lm.bin` weight file itself is not bundled in the APK** (and there is no `u3-lm`). Side-load it on demand to app-private `files/scored-lm/u1-lm.bin`; when missing or exceeding the `20 ms` budget, the batch atomically falls back to `.gram`.
+- Starting with `rime-lince-android` **0.3.5** (commit `d14224079`), both the pure-C++ `RLU1` inference runtime (`direct-rime/src/main/cpp/scored-lm.{h,cpp}`) and the **`u1-lm.bin` weights** are bundled in the APK (`assets/bundled/scored-lm/u1-lm.bin`, extracted on demand to app-private `files/scored-lm/u1-lm.bin` with the `auto_correction` toggle, zero ONNX Runtime; there is no `u3-lm`).
+- When missing or exceeding the `20 ms` budget, the batch atomically falls back to `.gram`. `0.3.4` and earlier did not bundle `u1-lm.bin`.
 
 ## Documentation
 

@@ -90,7 +90,7 @@
 ### 用途与接入
 
 - 对输入法**已经生成**的候选集计算字符序列分数（`log P(candidate | context)`），用于上下文消歧与低置信度补强；不是聊天模型、候选生成器、Rime `.gram` 或 APK；保留现有 `qwen-zh-hans.gram`。
-- `u1-lm.bin` 放入 `rime-lince-android` 应用私有路径 `files/scored-lm/u1-lm.bin`，**不打包进 APK**（不存在 `u3-lm`）。模型缺失、超过 20 ms 预算或非法 UTF-8 时整批原子回退 legacy `.gram` 总分。
+- 自 `rime-lince-android` **0.3.5**（提交 `d14224079`）起，`u1-lm.bin` 已内置于 APK 的 `assets/bundled/scored-lm/u1-lm.bin`，随 `auto_correction` 自动纠错开关按需解压至应用私有路径 `files/scored-lm/u1-lm.bin`（不存在 `u3-lm`；`0.3.4` 及更早版本未内置）。模型缺失、超过 20 ms 预算或非法 UTF-8 时整批原子回退 legacy `.gram` 总分。
 - 纯 C++ 运行时 `scored-lm.cpp`（`-O3 -ffp-contract=off`，ARM64 `asimddp` dotprod 路径 + NEON/标量回退）**不需要 ONNX Runtime**；已随 `rime-lince-android` **0.3.4 / 0.3.5** 内置（**0.3.5** 起将 `scored_lattice_enabled` 合入 `auto_correction` 自动纠错开关；初始 Debug 集成提交为 `a5154ef13`）。
 
 ### 训练数据与来源
@@ -136,7 +136,7 @@
 - `v4_blind_eval` 是本轮唯一干净泛化度量；heldout-v7 / short / multi / extras 为旧域外诊断，lattice 为 post-unblinded 对照。
 - C++ 与 ORT 无法在 `DynamicQuantizeLinear` 边界位精确一致（0.01–0.035 nat）；3,000 行盲测菜单一致，但 raw 排序仍有 11 行 rank / 3 行 top1 差异。
 - 真机延迟为单机 Debug 采样，含 1 次 20 ms 预算回退；未构建 Release，未验证干净安装默认值、Direct Boot、四 ABI、外部引擎槽位或长时间稳定性。`p2g_lm` 直跑原生候选的会话选项差异在 U1 之前已存在，非 U1 算法差异。
-- `u1-lm.bin` 是可选侧载实验模型（`files/scored-lm/u1-lm.bin`），不打包进 `rime-lince-android` APK；Experimental release, without warranty。完整细节见 [`lm/reports/U1_V4_REPORT_2027-01-02.md`](lm/reports/U1_V4_REPORT_2027-01-02.md)。
+- `u1-lm.bin` 自 `rime-lince-android` **0.3.5** 起已内置于 APK（`assets/bundled/scored-lm/u1-lm.bin`，按需解压至 `files/scored-lm/u1-lm.bin`）；`0.3.4` 及更早版本未内置。Experimental release, without warranty。完整细节见 [`lm/reports/U1_V4_REPORT_2027-01-02.md`](lm/reports/U1_V4_REPORT_2027-01-02.md)。
 
 ## v2 字符 GRU 实验边界
 
