@@ -1,5 +1,11 @@
 # 更新记录
 
+## 文档整理 — 2027-01-03（未发布新模型）
+
+- 精简 `README.md` 与 `README_en.md` 为清晰入口，只保留定位、当前推荐版本 `v2.2.0` 下载/校验摘要、与 `rime-lince-android` 0.3.4/0.3.5 的对应关系、`docs/` 导航与许可摘要。
+- 新建 `docs/` 目录并迁入长篇与历史内容：`benchmarks{,_en}.md`、`history{,_en}.md`、`onnx-integration{,_en}.md`、`training{,_en}.md`。
+- 同步对齐 `MODEL_CARD{,_en}.md`、`lm/README.md` 与 `lm/*_GUIDE*.md`：明确纯 C++ `RLU1` 运行时已随 `rime-lince-android` 0.3.4/0.3.5 内置（0.3.5 起 `scored_lattice_enabled` 合入 `auto_correction` 开关），而 `u1-lm.bin` 权重文件本身（无 `u3-lm`）仍为可选侧载文件、不随 APK 打包。
+
 ## v2.2.0 — 2027-01-02
 
 - 发布 `P1D-v4` 冻结选定的 `arm_general_u1_kl` GRU256 INT8 成品（GitHub Release，标记 Latest）：`u1-lm.bin`（`4,151,924` B，`RLU1`，纯 C++ 推理，零 ONNX Runtime）与四图 INT8 ONNX 包 `arm_general_u1_kl-gru256-int8-onnx-v2.2.0.zip`，附 `u1-lm.bin.manifest.json` 与 `SHA256SUMS`；`v1.0.0` 与 `v2.1.0-experimental` 的标签、附件与说明保持不变。

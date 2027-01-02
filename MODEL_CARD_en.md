@@ -4,7 +4,7 @@
 
 Lightweight, non-LLM neural cross-encoder rerankers for Chinese IME (e.g., Rime / Android) candidate reranking, fine-tuned via listwise distillation on zero-leakage public corpora and quantized to INT8 ONNX with pruned single-character vocabularies.
 
-> The first part of this card describes the stable cross-encoder bundles still supplied by the [v1.0.0 Release](https://github.com/LIPiston/lince-ime-models/releases/tag/v1.0.0). The v2 character GRU is a separate experimental model family with reusable training tools; see below.
+> **Current recommended release**: [v2.2.0 `arm_general_u1_kl` (U1 pure-C++ character GRU)](#v220-arm_general_u1_kl-p1d-v4-character-gru-release) below is the current Latest release. The first part preserves the stable cross-encoder bundles from the [v1.0.0 Release](https://github.com/LIPiston/lince-ime-models/releases/tag/v1.0.0).
 
 ## Model Variants
 
@@ -90,8 +90,8 @@ report: [`lm/reports/U1_V4_REPORT_2027-01-02.md`](lm/reports/U1_V4_REPORT_2027-0
 ### Intended use and integration
 
 - Scores character sequences (`log P(candidate | context)`) over the candidate set the IME **already produced**, for contextual disambiguation and low-confidence reinforcement; it is not a chat model, candidate generator, Rime `.gram` or APK; keep `qwen-zh-hans.gram`.
-- Place `u1-lm.bin` at the app-private path `files/scored-lm/u1-lm.bin` in `rime-lince-android`; it is **not bundled in the APK**. When the model is missing, a query exceeds the 20 ms budget, or UTF-8 is invalid, the whole batch atomically falls back to the legacy `.gram` totals. Debug enables experimental enhanced correction by default; Release keeps it off.
-- The pure-C++ runtime `scored-lm.cpp` (`-O3 -ffp-contract=off`, ARM64 `asimddp` dotprod path with NEON/scalar fallback) needs **no ONNX Runtime**; matching `rime-lince-android` commit `a5154ef13`.
+- Place `u1-lm.bin` at the app-private path `files/scored-lm/u1-lm.bin` in `rime-lince-android`; it is **not bundled in the APK** (and there is no `u3-lm`). When the model is missing, a query exceeds the 20 ms budget, or UTF-8 is invalid, the whole batch atomically falls back to the legacy `.gram` totals.
+- The pure-C++ runtime `scored-lm.cpp` (`-O3 -ffp-contract=off`, ARM64 `asimddp` dotprod path with NEON/scalar fallback) needs **no ONNX Runtime**; it is built into `rime-lince-android` **0.3.4 / 0.3.5** (**0.3.5** merges `scored_lattice_enabled` into the `auto_correction` toggle; initial Debug integration commit was `a5154ef13`).
 
 ### Training data and provenance
 

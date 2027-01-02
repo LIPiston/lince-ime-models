@@ -1,5 +1,7 @@
 # Experimental pretrained GRU bundles
 
+> **Note**: The current recommended release is [v2.2.0](https://github.com/LIPiston/lince-ime-models/releases/tag/v2.2.0) (`u1-lm.bin`, `RLU1` pure C++, zero ONNX Runtime; see root [README_en.md](../README_en.md) and [U1_V4_REPORT_2027-01-02.md](reports/U1_V4_REPORT_2027-01-02.md)). This guide documents the earlier `v2.1.0-experimental` ONNX bundles.
+
 [中文](PRETRAINED_GUIDE.md) · [Training guide](TRAINING_GUIDE_en.md) · [Bundle notice](MODEL_BUNDLE_NOTICE.md) · [Rights audit](DISTRIBUTION_AUDIT.md) · [Full measurements](reports/GRU_V2_REPORT_2027-01-01.md)
 
 Download actual standalone scoring bundles from [v2.1.0-experimental](https://github.com/LIPiston/lince-ime-models/releases/tag/v2.1.0-experimental):

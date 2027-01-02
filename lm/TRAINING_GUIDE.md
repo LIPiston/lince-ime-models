@@ -1,5 +1,7 @@
 # 字符 GRU 训练与推理指南
 
+> **当前成品**：如需直接下载当前推荐的 `v2.2.0` 纯 C++ 字符 GRU（`u1-lm.bin` / `arm_general_u1_kl`），请见仓库根 [README.md](../README.md) 与 [U1_V4_REPORT_2027-01-02.md](reports/U1_V4_REPORT_2027-01-02.md)。
+
 [English](TRAINING_GUIDE_en.md) · [源码入口](training/pipeline.py) · [验证记录](reports/SOURCE_VALIDATION_2027-01-01.md) · [模型用途和实验限制](reports/GRU_V2_REPORT_2027-01-01.md)
 
 这是供第三方使用**自己获准的语料**训练三层 GRU192/256/320 的可复用工具。模型对 IME 已生成的候选计算 `sum log P(candidate | BOS + context)`：没有 EOS 或长度归一化，不生成拼音候选，不是聊天模型、`.gram`、APK 或可直接导入 Rime 的文件。保留既有 `.gram` 和候选全集，生产策略还需独立设计保护条件和硬超时。

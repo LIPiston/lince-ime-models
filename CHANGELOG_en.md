@@ -1,5 +1,11 @@
 # Changelog
 
+## Documentation Cleanup — 2027-01-03 (No New Model Release)
+
+- Slimmed down `README.md` and `README_en.md` into concise entry points covering positioning, `v2.2.0` download/checksum summary, compatibility with `rime-lince-android` 0.3.4/0.3.5, `docs/` navigation, and license summary.
+- Created `docs/` and moved long-form/historical content into `benchmarks{,_en}.md`, `history{,_en}.md`, `onnx-integration{,_en}.md`, and `training{,_en}.md`.
+- Aligned `MODEL_CARD{,_en}.md`, `lm/README.md`, and `lm/*_GUIDE*.md` to clarify that the pure-C++ `RLU1` runtime is built into `rime-lince-android` 0.3.4/0.3.5 (`0.3.5` merges `scored_lattice_enabled` into `auto_correction`), while `u1-lm.bin` weights (no `u3-lm`) remain optional side-loaded files not bundled in the APK.
+
 ## v2.2.0 — 2027-01-02
 
 - Publish the `P1D-v4` frozen-selected `arm_general_u1_kl` GRU256 INT8 model as a GitHub Release (marked Latest): `u1-lm.bin` (`4,151,924` B, `RLU1`, pure C++ inference with zero ONNX Runtime) and the four-graph INT8 ONNX bundle `arm_general_u1_kl-gru256-int8-onnx-v2.2.0.zip`, plus `u1-lm.bin.manifest.json` and `SHA256SUMS`. The `v1.0.0` and `v2.1.0-experimental` tags, assets and notes remain unchanged.

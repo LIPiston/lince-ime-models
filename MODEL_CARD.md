@@ -4,7 +4,7 @@
 
 轻量级、**非 LLM** 的中文输入法端侧神经交叉编码器（Cross-Encoder）重排器。在零泄漏公开语料上通过列表级知识蒸馏微调，并经单字词表裁剪与动态 INT8 量化导出为 ONNX。
 
-> 上半部分描述 [v1.0.0 Release](https://github.com/LIPiston/lince-ime-models/releases/tag/v1.0.0) 中保持不变的稳定交叉编码器包。v2 字符 GRU 为独立实验成品与可复用工具，见下方。
+> **当前推荐**：下方 [v2.2.0 `arm_general_u1_kl`（U1 纯 C++ 字符 GRU）](#v220-arm_general_u1_klp1d-v4字符-gru-成品) 为当前 Latest Release。前半部分保留 [v1.0.0 Release](https://github.com/LIPiston/lince-ime-models/releases/tag/v1.0.0) 中保持不变的稳定交叉编码器包说明。
 
 ## 模型变体
 
@@ -90,8 +90,8 @@
 ### 用途与接入
 
 - 对输入法**已经生成**的候选集计算字符序列分数（`log P(candidate | context)`），用于上下文消歧与低置信度补强；不是聊天模型、候选生成器、Rime `.gram` 或 APK；保留现有 `qwen-zh-hans.gram`。
-- `u1-lm.bin` 放入 `rime-lince-android` 应用私有路径 `files/scored-lm/u1-lm.bin`，**不打包进 APK**。模型缺失、超过 20 ms 预算或非法 UTF-8 时整批原子回退 legacy `.gram` 总分。Debug 默认开启“增强纠错（实验性）”，Release 默认关闭。
-- 纯 C++ 运行时 `scored-lm.cpp`（`-O3 -ffp-contract=off`，ARM64 `asimddp` dotprod 路径 + NEON/标量回退）**不需要 ONNX Runtime**；对应 `rime-lince-android` 提交 `a5154ef13`。
+- `u1-lm.bin` 放入 `rime-lince-android` 应用私有路径 `files/scored-lm/u1-lm.bin`，**不打包进 APK**（不存在 `u3-lm`）。模型缺失、超过 20 ms 预算或非法 UTF-8 时整批原子回退 legacy `.gram` 总分。
+- 纯 C++ 运行时 `scored-lm.cpp`（`-O3 -ffp-contract=off`，ARM64 `asimddp` dotprod 路径 + NEON/标量回退）**不需要 ONNX Runtime**；已随 `rime-lince-android` **0.3.4 / 0.3.5** 内置（**0.3.5** 起将 `scored_lattice_enabled` 合入 `auto_correction` 自动纠错开关；初始 Debug 集成提交为 `a5154ef13`）。
 
 ### 训练数据与来源
 

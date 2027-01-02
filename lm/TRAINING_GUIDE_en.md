@@ -1,5 +1,7 @@
 # Character GRU training and inference
 
+> **Current release**: For downloading the recommended `v2.2.0` pure-C++ character GRU (`u1-lm.bin` / `arm_general_u1_kl`), see root [README_en.md](../README_en.md) and [U1_V4_REPORT_2027-01-02.md](reports/U1_V4_REPORT_2027-01-02.md).
+
 [中文](TRAINING_GUIDE.md) · [CLI source](training/pipeline.py) · [Validation record](reports/SOURCE_VALIDATION_2027-01-01.md) · [Experiment and limitations](reports/GRU_V2_REPORT_2027-01-01.md)
 
 Use your own authorized corpus to train a three-layer GRU192, GRU256 or GRU320. It scores existing IME candidates with `sum log P(candidate | BOS + context)`, without EOS or length normalization. It is not a chat model, pinyin candidate generator, `.gram`, APK, or a file directly importable into Rime. Retain the original candidate set and `.gram`; production protection and hard timeouts require separate integration.

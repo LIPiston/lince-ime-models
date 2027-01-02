@@ -1,5 +1,7 @@
 # 实验 GRU 成品：下载与推理
 
+> **提示**：当前推荐的最新成品是 [v2.2.0](https://github.com/LIPiston/lince-ime-models/releases/tag/v2.2.0) 的 `u1-lm.bin`（`RLU1` 纯 C++ 推理，零 ONNX Runtime，详见仓库根 [README.md](../README.md) 与 [U1_V4_REPORT_2027-01-02.md](reports/U1_V4_REPORT_2027-01-02.md)）。本文保留早期 `v2.1.0-experimental` 三款 ONNX 实验成品包的使用说明。
+
 [English](PRETRAINED_GUIDE_en.md) · [训练指南](TRAINING_GUIDE.md) · [模型声明](MODEL_BUNDLE_NOTICE.md) · [许可审计](DISTRIBUTION_AUDIT.md) · [详细实测](reports/GRU_V2_REPORT_2027-01-01.md)
 
 [v2.1.0-experimental](https://github.com/LIPiston/lince-ime-models/releases/tag/v2.1.0-experimental) 提供真正可评分的三个独立包：

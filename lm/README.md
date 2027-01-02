@@ -26,4 +26,6 @@ python3 -m lm.training.pipeline verify --data runs/data --checkpoint runs/gru256
 
 字符 GRU 对输入法已经生成的候选逐候选计算序列分数，供低置信度窄缝重排使用。它不是聊天模型、生成式输入法、可直接导入 Rime 的 `.gram` 或 APK。接入时保留候选全集、上下文和现有 `.gram`，设置硬超时；独立 scorer 延迟不能当成端到端 IME 延迟。
 
-三款实际INT8成品与工具分别列于 [v2.1.0-experimental](https://github.com/LIPiston/lince-ime-models/releases/tag/v2.1.0-experimental)；用法见[成品指南](PRETRAINED_GUIDE.md)。AISHELL发布方及转写链条补充审计见[分发审计](DISTRIBUTION_AUDIT.md)。不要把本机 `artifacts/`、缓存、训练数据、Qwen 权重、原始日志或失败 D 结果加入 Git。
+当前推荐成品为 [v2.2.0](https://github.com/LIPiston/lince-ime-models/releases/tag/v2.2.0)（Latest，`u1-lm.bin` / `arm_general_u1_kl`，纯 C++ 零 ORT，实测报告见 [`reports/U1_V4_REPORT_2027-01-02.md`](reports/U1_V4_REPORT_2027-01-02.md)）；`u1-lm.bin` 权重不随 `rime-lince-android` APK 打包，需按需侧载至 `files/scored-lm/u1-lm.bin`。
+
+早期三款实验 INT8 ONNX 成品与工具分别列于 [v2.1.0-experimental](https://github.com/LIPiston/lince-ime-models/releases/tag/v2.1.0-experimental)；用法见[成品指南](PRETRAINED_GUIDE.md)。AISHELL发布方及转写链条补充审计见[分发审计](DISTRIBUTION_AUDIT.md)。不要把本机 `artifacts/`、缓存、训练数据、Qwen 权重、原始日志或失败 D 结果加入 Git。
